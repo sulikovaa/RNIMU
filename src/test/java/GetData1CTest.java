@@ -68,7 +68,7 @@ public class GetData1CTest {
             2. В ответе success = true
             3. В data.doc_number приходит данные УП
             """)
-    @ValueSource(strings = {"e6e5eaaf-a348-11ef-a764-005056941fa2", "d79500cb-e2f9-11ee-b704-40a6b7970811", "828ec8ea-c911-11f0-a789-005056941fa2"})
+    @ValueSource(strings = {"9d2562ff-4b0d-4c8c-bb78-807ac4d5befa", "49d0d478-8633-4ca5-a282-9d82d1a61af5", "721c88a4-aace-40a3-8608-db443103f10a"})
     public void getEducationPlan(String guid){
         logger.info("Запускается тест с гуидом УП : {}", guid);
         given()
