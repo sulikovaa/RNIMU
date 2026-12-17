@@ -1,6 +1,6 @@
 package dao.edu_plan;
 
-import entity.EduPlanItem;
+import dto.EduPlanItem;
 import util.Util;
 
 import java.sql.*;

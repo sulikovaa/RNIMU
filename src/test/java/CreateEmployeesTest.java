@@ -1,3 +1,4 @@
+import dto.EmployeeInfo;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -37,10 +38,10 @@ public class CreateEmployeesTest {
             "false, CATHEDRA_HEAD, 162bc096-bb67-11ee-8173-005056bb5e35"})
 
     public void createEmployee(String acting, String type, String departmentGuid) {
-        Optional<Body> employee = getEmployeeByGuidWithParams(departmentGuid, "Каминер Дмитрий Дмитриевич");
+        Optional<EmployeeInfo> employee = getEmployeeByGuidWithParams(departmentGuid, "Каминер Дмитрий Дмитриевич");
 
         if (employee.isPresent()) {
-            deleteEmployeeByGuid(employee.get().id);
+            deleteEmployeeByGuid(employee.get().id());
         }
 
         given()
@@ -67,8 +68,8 @@ public class CreateEmployeesTest {
         );
     }
 
-    private Optional<Body> getEmployeeByGuidWithParams(String departmentGuid, String name) {
-        List<Body> body = given()
+    private Optional<EmployeeInfo> getEmployeeByGuidWithParams(String departmentGuid, String name) {
+        List<EmployeeInfo> body = given()
                 .spec(getInfoByAdminTokenSpec())
                 .when()
                // .log().all()
@@ -77,12 +78,12 @@ public class CreateEmployeesTest {
 //               .log().all()
                 .statusCode(200)
                 .extract()
-                .jsonPath().getList("data", Body.class);
+                .jsonPath().getList("data", EmployeeInfo.class);
 
         return body.stream()
                 .peek(System.out::println)
-                .filter(element -> element.department_guid.equals(departmentGuid))
-                .filter(element -> element.name.equals(name))
+                .filter(element -> element.department_guid().equals(departmentGuid))
+                .filter(element -> element.name().equals(name))
                 .findFirst();
     }
 
@@ -96,9 +97,5 @@ public class CreateEmployeesTest {
                 .then()
               //  .log().all()
                 .statusCode(200);
-    }
-
-    record Body(String id, String type, String name, String acting, String department_guid, String department_title,
-                String person_guid) {
     }
 }

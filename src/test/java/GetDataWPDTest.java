@@ -1,7 +1,7 @@
 import dao.edu_plan.EducationPlanImplement;
 import dao.wpd.WorkingProgramOfDisciplineImplement;
-import entity.EduPlanItem;
-import entity.WPDCriterias;
+import dto.EduPlanItem;
+import dto.WPDCriterias;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -156,6 +156,3 @@ public class GetDataWPDTest {
         return dataConnect.getWPDWithLimit(5);
     }
 }
-//двойной ctrl - allure:serve для вывода в аллюр"
-//посмотреть какие параметры проверять про получении рпд в тестах
-//на 106 строе прописать динамические значения , попробовать получить данные из другой таблицы 

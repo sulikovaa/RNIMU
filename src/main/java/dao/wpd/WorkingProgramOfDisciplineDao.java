@@ -1,6 +1,6 @@
 package dao.wpd;
 
-import entity.WPDCriterias;
+import dto.WPDCriterias;
 
 import java.util.List;
 

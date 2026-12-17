@@ -1,5 +1,5 @@
 import dao.wpd.WorkingProgramOfDisciplineImplement;
-import entity.WPDCriterias;
+import dto.WPDCriterias;
 
 public class Main {
     public static void main(String[] args) {

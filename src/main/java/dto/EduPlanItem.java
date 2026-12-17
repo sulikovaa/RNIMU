@@ -1,4 +1,4 @@
-package entity;
+package dto;
 
 public record EduPlanItem(
         String eGuid,
